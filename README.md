@@ -78,11 +78,3 @@ Architecture   Hexagonal / Clean · event-driven microservices · transactional 
 Quantitative finance and systematic strategies · knowledge representation and reasoning under uncertainty · large-scale empirical research · distributed systems design · the gap between what a model learns and what it knows
 
 ---
-
-<div align="center">
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=arnaurodondev&show_icons=true&hide_border=true&title_color=1a1a2e&icon_color=1a1a2e&text_color=333333&bg_color=ffffff&hide=stars)
-&nbsp;&nbsp;
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=arnaurodondev&layout=compact&hide_border=true&title_color=1a1a2e&text_color=333333&bg_color=ffffff&langs_count=6)
-
-</div>
