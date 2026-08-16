@@ -1,80 +1,132 @@
-<div align="center">
-
 # Arnau Rodon Comas
 
-**Research & ML Engineer · Mathematical Engineering in Data Science**
+Machine learning engineer building **ML systems, AI infrastructure and agentic knowledge systems**.
 
-Barcelona · [rodonarnau@gmail.com](mailto:rodonarnau@gmail.com) · [linkedin.com/in/arnau-rodon](https://linkedin.com/in/arnau-rodon) · [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5130289)
+I work across data and knowledge pipelines, retrieval, training/inference infrastructure, evaluation, observability, and the software required to make ML systems reliable in operation.
 
-</div>
-
----
-
-I build systems where the interesting problems live at the boundary between mathematics and engineering — where the design decision isn't which library to call, but what the model should represent, how uncertainty should propagate, and whether the abstraction you chose will hold under real data.
-
-Currently finishing a BSc in Mathematical Engineering in Data Science at **Universitat Pompeu Fabra** (GPA 8.84/10), with a First-class exchange year at the University of Essex. Forward-deployed at **MeshX** building production ML and data systems for a major international airport group in the Middle East.
+Based in Barcelona. BSc Mathematical Engineering in Data Science, Universitat Pompeu Fabra — **GPA 8.88/10, ranked 4th of 48**.
 
 ---
 
-## What I'm building
+## Currently
 
-**[Worldview](https://github.com/arnaurodondev/worldview)** — *Final-year thesis, Sep 2025–present*
+**Data Solutions Engineer, Forward-Deployed @ MeshX** · March 2025 – present
 
-A financial intelligence platform that asks: how do you fuse unstructured document streams, structured time-series, and symbolic knowledge into LLM-grounded reasoning that degrades gracefully under conflicting or stale information?
+Embedded with a major international airport group, working across finance, cargo and operations on production data and machine-learning systems.
 
-The system is a 10-service event-driven architecture built around three interconnected problems. First, entity resolution across noisy financial text — a 4-step cascade handling name variation, abbreviation, and ambiguity at scale. Second, knowledge graph semantics — distinguishing persistent relational facts from time-bounded, source-attributed claims, with per-decay-class confidence recomputation and contradiction detection. Third, hybrid retrieval — fusing dense ANN search at multiple granularities, graph neighbourhood traversal, structured time-series queries, and relation-summary retrieval via cross-encoder reranking into a grounded context window.
+* Built shared ML training/inference infrastructure using Spark application workloads, MLflow/S3 and typed Python abstractions reused across three production systems.
+* Led a production TensorFlow forecasting system with 7 multi-output, multi-horizon LSTMs for cargo tonnage, ULD requirements, revenue and resource demand; best sub-model achieved **3.6% SMAPE**.
+* Built Spark/SQL pipelines across 30+ business workflows producing ~100 reusable production data products.
+* Designed deterministic entity reconciliation across five heterogeneous operational systems for auditable flight-level cost attribution and scenario analysis.
 
-`Python` `FastAPI` `Apache Kafka` `PostgreSQL` `pgvector` `Apache AGE` `TimescaleDB` `GLiNER` `HuggingFace` `Docker` `Kubernetes`
+---
+
+## Worldview
+
+**[Worldview](https://github.com/arnaurodondev/worldview)** is an open-source 11-service event-driven AI platform for reasoning over heterogeneous, continuously changing financial information.
+
+<p align="center">
+  <img src="assets/worldview-architecture.png" alt="Worldview system architecture" width="850">
+</p>
+
+Its core design preserves four evidence modalities in their native representations rather than flattening everything into a single retrieval index:
+
+* **Measured state** — prices, fundamentals and time series
+* **Reported assertions** — news and regulatory filings
+* **Collective expectations** — prediction-market probabilities
+* **Private state** — portfolio positions and watchlists
+
+They share canonical entities, topics and time, allowing the agent to move between different forms of evidence while preserving provenance end to end.
+
+### Knowledge construction
+
+Continuous ingestion pipeline:
+
+`deduplication → relevance routing → NER → entity resolution → relation extraction → knowledge graph`
+
+GLiNER identifies 11 financial entity classes and a five-stage resolution cascade maps mentions to canonical entities.
+
+Relations are materialized into an Apache AGE knowledge graph with:
+
+* source-passage provenance
+* temporal validity
+* six semantic decay classes
+* confidence scores
+* contradiction edges rather than destructive overwrites
+
+Each graph edge links bidirectionally to the passage that produced it, so graph traversal remains directly traceable to source evidence.
+
+### Retrieval and agent layer
+
+The agent reasons across four retrieval modalities:
+
+* **Hybrid text retrieval** — HNSW + BM25 + reciprocal-rank fusion
+* **Temporal graph traversal** — multi-hop openCypher queries
+* **Exact structured lookup** — prices, fundamentals and time series
+* **State tools** — prediction markets and portfolio state
+
+Because the stores share canonical identifiers, the output of one tool can parameterize another.
+
+A retrieved passage can identify an entity → seed a graph traversal → discover another company → trigger an exact fundamentals lookup → scope a new passage search.
+
+Each step can change the type of evidence being queried while preserving provenance across the full chain. The agent is therefore not simply reformulating queries against one index: it can move between different retrieval semantics as the reasoning process evolves.
+
+### Grounding and evaluation
+
+The system uses a **typed evidence contract** rather than treating all tool outputs as equivalent.
+
+Citation provenance, phantom-source detection, numeric grounding, required-tool coverage and other deterministic checks execute before the LLM judge, so structurally invalid answers fail regardless of fluency.
+
+Across **284 benchmark questions executed three times**, **251 received a non-failing majority-vote verdict**, including **205 rated strong**. A 50-item manually labelled calibration set reached **κ = 0.86** agreement with the evaluation pipeline.
+
+On 24 cross-modal questions, restricting the agent to text retrieval alone reduced mean evaluation score from **94.8 → 46.4**, showing the system's dependence on graph traversal, structured-data lookup and state tools rather than text retrieval alone.
+
+A learned relevance-routing model also controls expensive relation extraction:
+
+* ROC-AUC: **0.639 → 0.828**
+* ~**25% fewer extraction calls**
+* ~**94% of yield-positive documents retained**
+
+The project is my BSc thesis and the basis of ongoing research on continuous knowledge construction, grounded agentic systems and cross-modal tool reasoning.
 
 ---
 
 ## Research
 
-**[Winners & Losers in Motion](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5130289)** — *SSRN working paper, 2024*
+### Market-State Momentum
 
-Conditional momentum across 84 years of US equity data (~40M daily CRSP records). Implements a binary market-regime classifier, Newey-West HAC-corrected decile return attribution, subperiod robustness checks, and bootstrapped confidence intervals. Presented at the **World Finance & Banking Symposium**, Brno (2025).
+**[Winners & Losers in Motion: A Market-State Signal that Reverses Roles for Robust Returns (1940–2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5130289)**
 
-**[The Weathervane Strategy](https://github.com/arnaurodondev/weathervane-strategy)** — *Personal research, Sep 2024–Mar 2025*
+Empirical asset-pricing research across **84 years of US equity data and ~40M CRSP daily records**, with a fully reproducible ingestion-to-inference pipeline.
 
-A 14k-line, config-driven Python backtesting system implementing adaptive market-regime momentum: Cooper regime detection, Jegadeesh–Titman overlapping cohorts, Fama-French 12-sector signal neutralisation, and stock-level transaction cost modelling (Corwin-Schultz, Amihud, short-borrow schedules). Exhaustive (J, K, L, G) grid search with walk-forward validation. Optimal configuration: ~21.75% CAGR, 1.01 Sharpe (2005–2025, net of costs).
+Presented at the **World Finance & Banking Symposium, Brno 2025**.
 
-**[Market-State Cross-Sectional Momentum](https://github.com/arnaurodondev/market-state-cross-sectional-momentum)** — *Personal research, Oct 2024–Feb 2025*
+### The Weathervane Strategy
 
-End-to-end empirical research pipeline underlying the SSRN paper. Full ingestion, signal construction, overlapping portfolio P&L aggregation, and automated statistical reporting over the CRSP universe.
+Config-driven Python research engine over **~25M historical financial records**, supporting ~3,500 walk-forward out-of-sample experiments, bias-safe signal caching and auditable trade-level outputs.
 
----
+**Top-5 finalist at the Southeastern Hedge Fund Competition 2026** — the only solo participant among 44 teams from 33 universities.
 
-## Production work
+Walk-forward backtest: **19.38% CAGR · 0.97 Sharpe · −24.56% max drawdown** over 2005–2025, net of per-stock transaction costs.
 
-At **MeshX** (Feb 2025–present), forward-deployed on an AI Sprint for a major airport group — delivering 5 production-grade AI/data use cases across ground handling, cargo, and finance:
-
-- LSTM-based cargo forecasting: multi-output, multi-horizon prediction under high inter-series correlation and irregular operational shocks
-- Activity-based cost attribution across ~30 business processes: deterministic allocation across heterogeneous sources with partial and conflicting identifiers
-- ~100 reusable, schema-enforced data products integrating SAP, Avtura, Inform, Proveo, Hermes, and HR systems
-- ML library design and maintenance for the meshX Foundation platform
+*Backtest/research only; never traded live.*
 
 ---
 
 ## Stack
 
-```
-ML & AI        PyTorch · TensorFlow · HuggingFace/transformers · GLiNER · scikit-learn
-               LSTM · RAG · vector search · knowledge graphs · statistical hypothesis testing
+**Languages**
+Python · SQL · TypeScript
 
-Data           Apache Spark · PySpark · Apache Kafka + Avro · PostgreSQL (TimescaleDB · pgvector · AGE)
-               AWS · Docker · Kubernetes
+**ML / AI**
+PyTorch · TensorFlow · scikit-learn · GLiNER · RAG · Knowledge Graphs · Agentic Systems · ML Evaluation
 
-Research       Python (NumPy · pandas · SciPy · statsmodels) · SQL
-               Backtesting · HAC/Newey-West · bootstrap methods · walk-forward validation
+**Systems & Data**
+Apache Spark · Kafka/Avro · PostgreSQL · TimescaleDB · pgvector · Apache AGE · Kubernetes
 
-Architecture   Hexagonal / Clean · event-driven microservices · transactional outbox
-               Type-annotated Python · unit & integration testing · reproducible pipelines
-```
+**Backend & Infrastructure**
+FastAPI · Docker · S3/MinIO · MLflow · Prometheus · Grafana · OpenTelemetry · Linux
 
 ---
 
-## Interests
-
-Quantitative finance and systematic strategies · knowledge representation and reasoning under uncertainty · large-scale empirical research · distributed systems design · the gap between what a model learns and what it knows
-
----
+[LinkedIn](https://linkedin.com/in/arnau-rodon) · [arnaurodondev@gmail.com](mailto:arnaurodondev@gmail.com)
