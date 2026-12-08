@@ -10,6 +10,8 @@ I’m interested in how information is shared and verified, how people coordinat
 - [Market-state momentum](https://github.com/arnaurodondev/market-state-cross-sectional-momentum) — research into how a momentum strategy can adapt to different market conditions.
 - [Weathervane](https://github.com/arnaurodondev/weathervane-strategy) — a framework for researching and backtesting systematic equity strategies.
 
+For more detail on my projects and research, visit [my website](https://arnaurodondev.github.io).
+
 If you have an idea or project you’d like to discuss, or are simply curious about something here, feel free to reach out. I’d love to hear from you.
 
 [Website](https://arnaurodondev.github.io) · [Email](mailto:arnaurodondev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/arnau-rodon/)
